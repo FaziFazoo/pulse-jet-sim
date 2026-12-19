@@ -1,0 +1,20 @@
+[package]
+name = "pulselab-solver"
+version = "0.1.0"
+edition = "2021"
+description = "Quasi-1D unsteady compressible Euler + ZND heat-addition solver for valveless Pulsed Detonation Combustors (validated against Bogoi et al., Aerospace 2024)"
+license = "MIT"
+
+[lib]
+name = "pulselab_solver"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
