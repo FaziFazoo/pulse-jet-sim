@@ -598,7 +598,7 @@ impl Quasi1DSolver {
                 + dt * self.pressure[i] * self.d_area_dx[i] / a_c;
             let mut e_n = self.energy[i] - dt_dx * (a_r * self.flux_e[i + 1] - a_l * self.flux_e[i]) / a_c;
             let old_rp = self.rho[i] * self.progress[i];
-            let mut rp_n = old_rp - dt_dx * (a_r * self.flux_p[i + 1] - a_l * self.flux_p[i]) / a_c;
+            let rp_n = old_rp - dt_dx * (a_r * self.flux_p[i + 1] - a_l * self.flux_p[i]) / a_c;
 
             rho_n = rho_n.max(0.08);
             let mut prog_n = (rp_n / rho_n).clamp(0.0, 1.0);
@@ -625,11 +625,8 @@ impl Quasi1DSolver {
             if stage == CycleStage::Exhaust && self.pressure[i] < 1.45e5 {
                 let target_e = P_AMBIENT_PA / (gamma - 1.0);
                 e_n += (target_e - e_n) * (dt * 120.0).min(0.25);
-                rhou_n *= (1.0 - (dt * 45.0).min(0.20));
+                rhou_n *= 1.0 - (dt * 45.0).min(0.20);
             }
-
-            rp_n = rho_n * prog_n;
-            let _ = rp_n;
 
             self.next_rho[i] = rho_n;
             self.next_rhou[i] = rhou_n;
